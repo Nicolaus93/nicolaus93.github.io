@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "Conic Blackwell through OMD and FTRL"
+title: "Conic lifting for the win"
 ---
 
 {% raw %}
 
 <a id="sec-reduction"></a>
 
-We looked previously at regret matching algorithms and how they arise from FTRL/OMD. Even if theoretically their bound is not optimal, in practice they have many advantages with the main one having no parameters to tune. Can the idea behind regret matching be extended to other domains? The answer is yes, and this has been done in various attempts in the past using the concept of Blackwell approachability. However, a general framework to do this was still missing until the recent papers of [1](#ref-lifting) and (Joon). The main idea from this new framework is to lift the problem into a cone and use an auxiliary learner in that new domain. A regret bound in this new domain then automatically transfers to the original one, with the advantage of having no hyperparameters to tune! Let's see how this works.
+We looked previously at regret matching algorithms and how they arise from FTRL/OMD. Even if theoretically their bound is not optimal, in practice they have many advantages with the main one having no parameters to tune. Can the idea behind regret matching be extended to other domains? The answer is yes, and this has been done in various attempts in the past using the concept of Blackwell approachability. However, a general framework to do this was still missing until the recent papers [*Conic-Lifting for Learning-Rate-Free Convex Optimization*](#ref-lifting) and [*A General Class of Adaptive Algorithms for Approachability, Regret and Optimization*](#ref-kwon). The main idea from this new framework is to lift the problem into a cone and use an auxiliary learner in that new domain. A regret bound in this new domain then automatically transfers to the original one, with the advantage of having no hyperparameters to tune! Let's see how this works.
 
 ## 1. The conic-lifting regret identity
 
@@ -19,13 +19,17 @@ $$
 
 On round $$t$$, the auxiliary learner chooses $$(h_t,\boldsymbol{b}_t)\in C_1$$. Play $$\boldsymbol{x}_t=\boldsymbol{b}_t/h_t$$ if $$h_t>0$$, or a fixed fallback in $$K$$ at the origin. In either case $$\boldsymbol{b}_t=h_t\boldsymbol{x}_t$$.
 
-**The reduction (Lemma 3.1 of [1](#ref-lifting)).**
-
-After observing the loss vector $$\boldsymbol{g}_t$$, give the auxiliary learner the linear loss
+The following reduction comes from Lemma 3.1 of [Conic-Lifting for Learning-Rate-Free Convex Optimization](#ref-lifting). After observing the loss vector $$\boldsymbol{g}_t$$, give the auxiliary learner the linear loss
 
 $$
 \ell_t(h,\boldsymbol{b})
  =\langle \boldsymbol{g}_t,\boldsymbol{b}\rangle-h\langle \boldsymbol{g}_t,\boldsymbol{x}_t\rangle.
+$$
+
+Or equivalently, by defining $$ \boldsymbol{w} = (h, \boldsymbol{b})$$ and $$ \hat{\boldsymbol{r}}_t = (\langle \boldsymbol{g}_t, \boldsymbol{x}_t\rangle, \boldsymbol{g}_t) $$:
+$$
+\ell_t(\boldsymbol{w})
+ = -\langle \hat{\boldsymbol{r}}_t, \boldsymbol{w} \rangle
 $$
 
 For any comparator $$\boldsymbol{u}\in K$$, the lemma identifies the original linearized regret with the auxiliary regret against $$(1,\boldsymbol{u})$$:
@@ -54,9 +58,7 @@ $$
 
 Summing over $$t=1,\ldots,T$$ yields the claimed identity.
 
-If $$\boldsymbol{g}_t$$ is a subgradient of a convex loss $$f_t$$ at $$\boldsymbol{x}_t$$, then $$r_t(\boldsymbol{u})$$ bounds $$f_t(\boldsymbol{x}_t)-f_t(\boldsymbol{u})$$ from above.
-
-The same reduction appears in Section 3 of Gordon (2006) [2](#ref-gordon), between equations (2) and (3), Lemma 2.1 of Farina et al. (2023) [3](#ref-farina), and Proposition 3.1 of Chakrabarti et al. (2024) [4](#ref-chakrabarti).
+The same reduction appears in Section 3 of Gordon (2006) [2](#ref-gordon), between equations (2) and (3), Lemma 2.1 of Farina et al. (2023) [3](#ref-farina), and Proposition 3.1 of Chakrabarti et al. (2024) [4](#ref-chakrabarti). However, the main idea seems to trace back to [Blackwell](ref-blackwell), in a paper from 70 years ago!
 
 Scaling the comparator by $$\alpha>0$$ scales its loss by $$\alpha$$. Writing $$\boldsymbol{y}_t=(h_t,\boldsymbol{b}_t)$$ gives the form used below:
 
@@ -68,18 +70,12 @@ $$
 \tag{1}
 $$
 
-**Example (regret matching).**
 
-On round $$t$$, play a probability vector $$\boldsymbol{x}_t\in\Delta_n=\{\boldsymbol{x}\in\mathbb{R}_{\ge0}^n:\boldsymbol{1}^{\top}\boldsymbol{x}=1\}$$, observe the loss vector $$\boldsymbol{\ell}_t$$, and incur the loss $$a_t=\langle \boldsymbol{x}_t,\boldsymbol{\ell}_t\rangle$$. The instantaneous regret against $$\boldsymbol{q}\in\Delta_n$$ is $$r_t(\boldsymbol{q})=a_t-\langle \boldsymbol{q},\boldsymbol{\ell}_t\rangle$$. Define the regret vector and its cumulative sum by
-
-$$
-\boldsymbol{r}_t=a_t\boldsymbol{1}-\boldsymbol{\ell}_t,\qquad
-\boldsymbol{R}_t=\sum_{s=1}^t\boldsymbol{r}_s.
-$$
-
-Entry $$i$$ of $$\boldsymbol{r}_t$$ is the regret against pure action $$i$$, and $$\operatorname{Reg}_T(\boldsymbol{q})=\langle \boldsymbol{q},\boldsymbol{R}_T\rangle$$ is the cumulative regret against $$\boldsymbol{q}$$.
-
-Let $$[\cdot]_+$$ clip each coordinate at zero and let $$\mathcal{N}(\boldsymbol{w})=\boldsymbol{w}/\|\boldsymbol{w}\|_1$$ for nonzero nonnegative $$\boldsymbol{w}$$, with a fixed fallback $$\boldsymbol{x}^{\mathrm{fallback}}\in\Delta_n$$ at zero. Regret matching (RM) and RM<sup>+</sup> start with $$\boldsymbol{R}_0=\boldsymbol{Q}_0=\boldsymbol{0}$$ and use the following updates [5, Section 2](#ref-rmnote).
+We can see below how this reduction recovers known algorithms.
+ 
+**Example: regret matching.**
+On round $$t$$, play a probability vector $$\boldsymbol{x}_t\in\Delta_n=\{\boldsymbol{x}\in\mathbb{R}_{\ge0}^n:\boldsymbol{1}^{\top}\boldsymbol{x}=1\}$$, observe the loss vector $$\boldsymbol{g}_t$$, and incur the loss $$a_t=\langle \boldsymbol{x}_t,\boldsymbol{g}_t\rangle$$. The instantaneous regret against $$\boldsymbol{q}\in\Delta_n$$ is $$r_t(\boldsymbol{q})=a_t-\langle \boldsymbol{q},\boldsymbol{g}_t\rangle$$. Define the regret vector and its cumulative sum by $\boldsymbol{r}_t=a_t\boldsymbol{1}-\boldsymbol{g}_t$  and $\boldsymbol{R}_t=\sum_{s=1}^t\boldsymbol{r}_s$. Entry $$i$$ of $$\boldsymbol{r}_t$$ is the regret against pure action $$i$$, and $$\operatorname{Reg}_T(\boldsymbol{q})=\langle \boldsymbol{q},\boldsymbol{R}_T\rangle$$ is the cumulative regret against $$\boldsymbol{q}$$.
+Let $$[\cdot]_+$$ clip each coordinate at zero and let $$\mathcal{N}(\boldsymbol{w})=\boldsymbol{w}/\|\boldsymbol{w}\|_1$$ for nonzero nonnegative $$\boldsymbol{w}$$, with a fixed fallback $$\boldsymbol{x}^{\mathrm{fallback}}\in\Delta_n$$ at zero. Regret matching (RM) and RM<sup>+</sup> start with $$\boldsymbol{R}_0=\boldsymbol{Q}_0=\boldsymbol{0}$$ and use the following updates - [see the previous post (Section 2)](#ref-rmnote):
 
 <a id="eq-rm-updates"></a>
 
@@ -93,21 +89,18 @@ $$
 \tag{2}
 $$
 
-Each method computes $$\boldsymbol{r}_t$$ from its own played $$\boldsymbol{x}_t$$. Clipping is Euclidean projection onto the weight cone $$C_\Delta=\{h\boldsymbol{q}:h\ge0,\ \boldsymbol{q}\in\Delta_n\}=\mathbb{R}_{\ge0}^n$$. RM clips the cumulative regret when choosing its next weights. RM<sup>+</sup> clips after each update and stores the result [5, Section 3](#ref-rmnote).
-
-To see the lifting identity in these updates, take any weight vector $$\boldsymbol{w}=h\boldsymbol{q}$$ with $$\boldsymbol{q}\in\Delta_n$$. Its coordinates sum to $$h$$ because those of $$\boldsymbol{q}$$ sum to one. Substituting $$h=\boldsymbol{1}^{\top}\boldsymbol{w}$$ and $$\boldsymbol{g}_t=\boldsymbol{\ell}_t$$ into the lifted loss gives
+To see the lifting identity in these updates, take any weight vector $$\boldsymbol{w}=h\boldsymbol{q}$$ with $$\boldsymbol{q}\in\Delta_n$$. Its coordinates sum to $$h$$ because those of $$\boldsymbol{q}$$ sum to one. Substituting $$h=\boldsymbol{1}^{\top}\boldsymbol{w}$$ into the lifted loss gives
 
 $$
-L_t(\boldsymbol{w})=\ell_t(\boldsymbol{1}^{\top}\boldsymbol{w},\boldsymbol{w})
- =\langle \boldsymbol{\ell}_t-a_t\boldsymbol{1},\boldsymbol{w}\rangle
+\ell_t(h,\boldsymbol{w})
+ =\langle \boldsymbol{g}_t, \boldsymbol{w} \rangle - \boldsymbol{1}^{\top}\boldsymbol{w} \langle \boldsymbol{g}_t, \boldsymbol{x}_t\rangle = \langle \boldsymbol{g}_t, \boldsymbol{w} \rangle - a_t \langle \boldsymbol{1}, \boldsymbol{w}  \rangle 
  =-\langle \boldsymbol{r}_t,\boldsymbol{w}\rangle.
 $$
 
-The weights in [(2)](#eq-rm-updates) incur zero loss because they normalize to $$\boldsymbol{x}_t$$ or are zero themselves. At $$\boldsymbol{q}\in\Delta_n$$ the loss is $$-r_t(\boldsymbol{q})$$. Thus the regret of the weight learner against $$\boldsymbol{q}$$ is exactly the regret of the played distributions against $$\boldsymbol{q}$$.
+Note that for the linear case,  $$ \hat{\boldsymbol{r}_t} = \boldsymbol{r_t} $$. Furthermore, for the weights in [(2)](#eq-rm-updates) clipping is the Euclidean projection onto the weight cone $$C_\Delta=\{h\boldsymbol{q}:h\ge0,\ \boldsymbol{q}\in\Delta_n\}=\mathbb{R}_{\ge0}^n$$, the positive orthant.
 
-**Example (Conic Blackwell on the unit ball).**
-
-For the unit ball $$K$$, the lifted cone is $$C=C_1=\{(h,\boldsymbol{b}):\lVert \boldsymbol{b}\rVert_2\le h\}$$. Writing the lifted loss as $$-\langle \widehat{\boldsymbol{r}}_t,(h,\boldsymbol{b})\rangle$$ gives $$\widehat{\boldsymbol{r}}_t=(\langle \boldsymbol{g}_t,\boldsymbol{x}_t\rangle,-\boldsymbol{g}_t)$$. The state stores both $$h$$ and $$\boldsymbol{b}$$, and the decision is $$\boldsymbol{b}/h$$ when $$h>0$$. Write $$\Pi_{C_1}$$ for Euclidean projection onto $$C_1$$. Its input on round $$t$$ is a scalar-vector pair $$(s,\boldsymbol{z})$$. With unit step size, this pair is the cumulative feedback $$\boldsymbol{S}_t=\sum_{j=1}^t\widehat{\boldsymbol{r}}_j$$ for CBA (FTRL) and the current state plus feedback $$\boldsymbol{y}_t+\widehat{\boldsymbol{r}}_t$$ for CBA<sup>+</sup> (OMD) [6, Section 3](#ref-cba). The projection returns the next lifted state $$(h,\boldsymbol{b})$$, with height $$h$$. It finds the closest pair satisfying $$h\ge\lVert \boldsymbol{b}\rVert_2$$. The objective adds the squared difference of the scalar coordinates to the squared distance between the vector parts.
+**Example: Conic Blackwell on the unit ball - CBA/CBA+.**
+There is a little known algorithm (at least for me) which has been around for a few years already from the paper [*Conic Blackwell Algorithm: Parameter-Free Convex-Concave Saddle-Point Solving*, Section 3](#ref-cba). I think it was originally designed for convex-concave problems, but it can be actually used as any other optimization algorithm. For the unit ball $$K$$, the lifted cone is $$C=C_1=\{(h,\boldsymbol{b}):\lVert \boldsymbol{b}\rVert_2\le h\}$$. Writing the lifted loss as $$ \ell_t(\boldsymbol{w}) = -\langle \widehat{\boldsymbol{r}}_t,\boldsymbol{w}\rangle$$ with $$ \boldsymbol{w} = (h,\boldsymbol{b})$$ gives $$-\widehat{\boldsymbol{r}}_t=(-\langle \boldsymbol{g}_t,\boldsymbol{x}_t\rangle,\boldsymbol{g}_t)$$. The state stores both $$h$$ and $$\boldsymbol{b}$$, and the decision is $$\boldsymbol{b}/h$$ when $$h>0$$. Write $$\Pi_{C_1}$$ for Euclidean projection onto $$C_1$$. Its input on round $$t$$ is a scalar-vector pair $$(s,\boldsymbol{z})$$. With unit step size, this pair is the cumulative feedback $$\boldsymbol{S}_t=\sum_{j=1}^t\widehat{\boldsymbol{r}}_j$$ for CBA (FTRL) and the current state plus feedback $$\boldsymbol{y}_t+\widehat{\boldsymbol{r}}_t$$ for CBA<sup>+</sup> (OMD). The projection returns the next lifted state $$(h,\boldsymbol{b})$$, with height $$h$$. It finds the closest pair satisfying $$h\ge\lVert \boldsymbol{b}\rVert_2$$. The objective adds the squared difference of the scalar coordinates to the squared distance between the vector parts.
 
 <a id="eq-subproblem"></a>
 
@@ -135,13 +128,9 @@ Algorithm [1](#alg-blackwell) uses this projection in both updates.
    5. Set $$(h,\boldsymbol{b})\gets\Pi_{C_1}(s,\boldsymbol{z})$$.
    6. If using CBA<sup>+</sup>, set $$(s,\boldsymbol{z})\gets(h,\boldsymbol{b})$$.
 
-The feedback sum encodes regret as $$R_t^{\mathrm{lin}}(\boldsymbol{u})=\langle \boldsymbol{S}_t,(1,\boldsymbol{u})\rangle$$. Blackwell's target consists of sums with nonpositive regret against every comparator. This is the polar cone $$C^\circ=\{\boldsymbol{z}:\langle \boldsymbol{z},\boldsymbol{y}\rangle\le0\text{ for all }\boldsymbol{y}\in C\}$$. Blackwell's algorithm uses the residual from projecting onto the target as a normal vector. Moreau's identity gives that residual as $$\boldsymbol{S}_t-\Pi_{C^\circ}(\boldsymbol{S}_t)=\Pi_C(\boldsymbol{S}_t)$$, the very point CBA decodes to choose its next decision [6, Sections 2–3](#ref-cba).
-
-Projecting a cumulative average instead of a sum leaves the decoded decisions unchanged. For a weighted update, replace $$\widehat{\boldsymbol{r}}_t$$ by $$\omega_t\widehat{\boldsymbol{r}}_t$$ for nonnegative payoff weights $$\omega_t$$. In the averaged-state form, multiplying through by the cumulative weight gives the same sum-form update wherever the cumulative weight is positive.
-
 ## 2. FTRL and OMD on a cone
 
-Let $$C$$ be the closed convex cone on which the auxiliary learner operates. Write $$\Pi_C$$ for Euclidean projection onto $$C$$, and write its loss on round $$t$$ as $$-\langle \widehat{\boldsymbol{r}}_t,\boldsymbol{y}\rangle$$. Set $$\boldsymbol{y}_1=\boldsymbol{0}$$ and $$\boldsymbol{S}_t=\sum_{s=1}^t\widehat{\boldsymbol{r}}_s$$, with $$\boldsymbol{S}_0=\boldsymbol{0}$$. Follow-the-regularized-leader (FTRL) and online mirror descent (OMD) allow a choice of geometry. Choose a differentiable regularizer $$\psi$$ minimized at zero and strongly convex with respect to the chosen norm. Write $$D_\psi(\boldsymbol{y},\boldsymbol{z})=\psi(\boldsymbol{y})-\psi(\boldsymbol{z}) -\langle \nabla\psi(\boldsymbol{z}),\boldsymbol{y}-\boldsymbol{z}\rangle$$ for its Bregman divergence. With constant step size $$\eta>0$$, the updates are
+Let $$C$$ be the closed convex cone on which the auxiliary learner operates. Write $$\Pi_C$$ for Euclidean projection onto $$C$$, and write its loss on round $$t$$ as $$-\langle \widehat{\boldsymbol{r}}_t,\boldsymbol{y}\rangle$$. Set $$\boldsymbol{y}_1=\boldsymbol{0}$$ and $$\boldsymbol{S}_t=\sum_{s=1}^t\widehat{\boldsymbol{r}}_s$$, with $$\boldsymbol{S}_0=\boldsymbol{0}$$. With constant step size $$\eta>0$$, the updates are
 
 $$
 \begin{aligned}
@@ -163,8 +152,9 @@ $$
 \text{OMD:}\quad \boldsymbol{y}_{t+1}=\Pi_C(\boldsymbol{y}_t+\eta\widehat{\boldsymbol{r}}_t).
 $$
 
-**Proposition 1. Invariance to a constant step size**
+The nice property of this algorithm is that the updates are invariant to the choice of step size, as shown next.
 
+**Proposition 1. Invariance to a constant step size**
 Fix one of the two updates above. Compare a run with constant step size $$\eta>0$$ to a run with step size $$1$$. Both start at zero and use the same decoder, which is constant on each positive ray and has a fixed fallback at zero. Assume that identical decision histories give identical lifted feedback. Let $$\boldsymbol{y}_t^{(a)}$$ be the state before play on round $$t$$ and $$\boldsymbol{x}_t^{(a)}$$ the decision in the run with step size $$a$$. Then, for every $$t\ge1$$,
 
 $$
@@ -199,15 +189,14 @@ $$
 
 In either case, decoding on round $$t+1$$ gives the same decision.
 
-Each method can therefore use $$\eta=1$$. FTRL and OMD can produce different decision sequences.
-
-For the orthant loss $$L_t$$ from Section [1](#sec-reduction), projection clips at zero. At $$\eta=1$$, FTRL gives $$\boldsymbol{w}_{t+1}=[\boldsymbol{R}_t]_+$$, while OMD gives $$\boldsymbol{w}_{t+1}=[\boldsymbol{w}_t+\boldsymbol{r}_t]_+$$, so $$\boldsymbol{w}_{t+1}=\boldsymbol{Q}_t$$ for OMD. Normalization gives the decisions in [(2)](#eq-rm-updates).
+Each method can therefore use $$\eta=1$$.
 
 ### 2.1 General decision sets and radii
 
-For general compact convex $$K$$, the lifted pair must satisfy $$\boldsymbol{b}\in hK$$. This constraint ensures $$\boldsymbol{b}/h\in K$$ when $$h>0$$. The original CBA sets $$\kappa=\max_{\boldsymbol{x}\in K}\lVert \boldsymbol{x}\rVert_2$$ and plays $$\boldsymbol{0}$$ if the radius is zero [6, Section 3](#ref-cba). The later formulation allows any known positive upper bound [1, Section 5](#ref-lifting).
+## 3. Regret without tuning the step size
 
-Store the height as $$a=\kappa h$$. The embedding of a decision and its cone are then
+How does the regret bound look like? We can use standard FTRL/OMD analysis again. 
+For general compact convex $$K$$, the lifted pair must satisfy $$\boldsymbol{b}\in hK$$. This constraint ensures $$\boldsymbol{b}/h\in K$$ when $$h>0$$. Denote $$\kappa=\max_{\boldsymbol{x}\in K}\lVert \boldsymbol{x}\rVert_2$$ and store the height as $$a=\kappa h$$. The embedding of a decision and its cone are then
 
 $$
 \boldsymbol{v}_\kappa(\boldsymbol{x})=(\kappa,\boldsymbol{x}),\qquad
@@ -215,12 +204,8 @@ C_\kappa=\{h\boldsymbol{v}_\kappa(\boldsymbol{x}):h\ge0,\ \boldsymbol{x}\in K\}.
 $$
 
 For $$a>0$$, decode to $$\kappa\boldsymbol{b}/a$$. The lifted regret $$h\,r_t(\boldsymbol{b}/h)$$ gives $$\widehat{\boldsymbol{r}}_t=(\langle \boldsymbol{g}_t,\boldsymbol{x}_t\rangle/\kappa,-\boldsymbol{g}_t)$$ in these coordinates. The played loss is zero and the comparator loss at $$\alpha\boldsymbol{v}_\kappa(\boldsymbol{u})$$ is $$-\alpha r_t(\boldsymbol{u})$$, giving [(1)](#eq-transfer) with this comparator.
-
-For general $$\kappa$$, Algorithm [1](#alg-blackwell) stores the projected pair as $$(a,\boldsymbol{b})$$, uses this decoder and feedback, and projects onto $$C_\kappa$$ by minimizing $$(a-s)^2+\lVert \boldsymbol{b}-\boldsymbol{z}\rVert_2^2$$ subject to $$a\ge0$$ and $$\boldsymbol{b}\in(a/\kappa)K$$. Grand-Clément, Kwon, and Orabona store $$h$$ directly and put the radius in the regularizer [1, Sections 3.1 and 5](#ref-lifting).
-
-## 3. Regret without tuning the step size
-
-Apply the standard constant-step FTRL or OMD regret bound with the Euclidean quadratic regularizer, starting at zero [7, Corollary 7.6 and Theorem 6.11, respectively](#ref-orabona). Take the comparator $$\alpha\boldsymbol{v}_\kappa(\boldsymbol{u})$$ and divide by $$\alpha$$ using [(1)](#eq-transfer). For every $$\alpha>0$$ this gives
+For general $$\kappa$$, Algorithm [1](#alg-blackwell) stores the projected pair as $$(a,\boldsymbol{b})$$, uses this decoder and feedback, and projects onto $$C_\kappa$$ by minimizing $$(a-s)^2+\lVert \boldsymbol{b}-\boldsymbol{z}\rVert_2^2$$ subject to $$a\ge0$$ and $$\boldsymbol{b}\in(a/\kappa)K$$.
+To get a regret bound, apply the standard constant-step FTRL or OMD regret bound with the Euclidean quadratic regularizer, starting at zero [7, Corollary 7.6 and Theorem 6.11, respectively](#ref-orabona). Take the comparator $$\alpha\boldsymbol{v}_\kappa(\boldsymbol{u})$$ and divide by $$\alpha$$ using [(1)](#eq-transfer). For every $$\alpha>0$$ this gives
 
 $$
 R_T^{\mathrm{lin}}(\boldsymbol{u})
@@ -236,7 +221,11 @@ R_T^{\mathrm{lin}}(\boldsymbol{u})
  \le 2\kappa\sqrt{\sum_{t=1}^T\lVert \boldsymbol{g}_t\rVert_2^2}.
 $$
 
-The last step uses $$\lVert \boldsymbol{v}_\kappa(\boldsymbol{u})\rVert_2\le\sqrt{2}\kappa$$ and $$\lvert\langle \boldsymbol{g}_t,\boldsymbol{x}_t\rangle\rvert/\kappa\le\lVert \boldsymbol{g}_t\rVert_2$$. See also [8, Corollaries 4.7 and 5.6](#ref-kwon) and [1, Theorem 5.1 and Proposition 6.2](#ref-lifting).
+The last step uses $$\lVert \boldsymbol{v}_\kappa(\boldsymbol{u})\rVert_2\le\sqrt{2}\kappa$$ and $$\lvert\langle \boldsymbol{g}_t,\boldsymbol{x}_t\rangle\rvert/\kappa\le\lVert \boldsymbol{g}_t\rVert_2$$. See also [[*A General Class of Adaptive Algorithms for Approachability, Regret and Optimization*], Corollaries 4.7 and 5.6](#ref-kwon) and [[*Conic-Lifting for Learning-Rate-Free Convex Optimization*](, Theorem 5.1 and Proposition 6.2](#ref-lifting).
+
+# 4. Remarks
+
+The algorithm described here is just for bounded domains and $$L_2$$ (aka Euclidean) norm. However, there are elegant extension to general norms and unbouded domains in [[*Conic-Lifting for Learning-Rate-Free Convex Optimization*]](#ref-lifting). While the bounds obtained in this framework are not new, the formulation allows to obtain elegant and simple algorithms compared to the more involved state-of-the-art ones for parameter-free regret bounds. 
 
 ## References
 
@@ -271,5 +260,8 @@ The last step uses $$\lVert \boldsymbol{v}_\kappa(\boldsymbol{u})\rVert_2\le\sqr
 <a id="ref-kwon"></a>
 
 **\[8\]** J. Kwon. [*A General Class of Adaptive Algorithms for Approachability, Regret and Optimization*](https://joon-kwon.github.io/adaptive-parameter-free-approachability.pdf).
+
+<a id="ref-blackwell"></a>
+	D. Blackwell. Controlled random walks. In Proceedings of the International Congress of Mathematicians, volume 3, pages 336–338, Amsterdam, 1956a
 
 {% endraw %}
