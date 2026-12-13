@@ -26,7 +26,7 @@ $$
  =\langle \boldsymbol{g}_t,\boldsymbol{b}\rangle-h\langle \boldsymbol{g}_t,\boldsymbol{x}_t\rangle.
 $$
 
-Or equivalently, by defining $$ \boldsymbol{w} = (h, \boldsymbol{b})$$ and $$ \hat{\boldsymbol{r}}_t = (\langle \boldsymbol{g}_t, \boldsymbol{x}_t\rangle, \boldsymbol{g}_t) $$:
+Or equivalently, by defining $$ \boldsymbol{w} = (h, \boldsymbol{b})$$ and $$ \hat{\boldsymbol{r}}_t = (\langle \boldsymbol{g}_t, \boldsymbol{x}_t\rangle, \boldsymbol{g}_t) $$ we get:
 $$
 \ell_t(\boldsymbol{w})
  = -\langle \hat{\boldsymbol{r}}_t, \boldsymbol{w} \rangle
@@ -71,7 +71,7 @@ $$
 $$
 
 
-We can see below how this reduction recovers known algorithms.
+We can see next how this reduction recovers known algorithms.
  
 **Example: regret matching.**
 On round $$t$$, play a probability vector $$\boldsymbol{x}_t\in\Delta_n=\{\boldsymbol{x}\in\mathbb{R}_{\ge0}^n:\boldsymbol{1}^{\top}\boldsymbol{x}=1\}$$, observe the loss vector $$\boldsymbol{g}_t$$, and incur the loss $$a_t=\langle \boldsymbol{x}_t,\boldsymbol{g}_t\rangle$$. The instantaneous regret against $$\boldsymbol{q}\in\Delta_n$$ is $$r_t(\boldsymbol{q})=a_t-\langle \boldsymbol{q},\boldsymbol{g}_t\rangle$$. Define the regret vector and its cumulative sum by $$\boldsymbol{r}_t=a_t\boldsymbol{1}-\boldsymbol{g}_t$$ and $$\boldsymbol{R}_t=\sum_{s=1}^t\boldsymbol{r}_s$$. Entry $$i$$ of $$\boldsymbol{r}_t$$ is the regret against pure action $$i$$, and $$\operatorname{Reg}_T(\boldsymbol{q})=\langle \boldsymbol{q},\boldsymbol{R}_T\rangle$$ is the cumulative regret against $$\boldsymbol{q}$$.
@@ -190,8 +190,6 @@ $$
 In either case, decoding on round $$t+1$$ gives the same decision.
 
 Each method can therefore use $$\eta=1$$.
-
-### 2.1 General decision sets and radii
 
 ## 3. Regret without tuning the step size
 
