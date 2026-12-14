@@ -1,9 +1,15 @@
 ---
 layout: post
-title: "Newton regret matching"
+title: "Regret Matching meets Newton (and feels no regret)"
 ---
 
 {% raw %}
+
+I started looking at Regret Matching some months ago mainly to try out the new models and their capabilities. While everyone else was busy talking talking about Navier-Stokes, Unique Games Conjecture, Matrix Multiplication etc., I had a more modest goal of understanding why this elegant algorithm works so well in practice. 
+
+Since I'm quite lazy, I didn't bother to write it down everywhere and most notes remained in my chats with ChatGPT. However, after the publication of the [conic-lifting paper](https://nicolaus93.github.io/conic-blackwell-omd-ftrl/), I got really excited! That framework gives a principled way to design parameter-free algorithms and could be reused for my smaller project as well! 
+
+My idea was to take Regret Matching or the Conic Blackwell algorithm and extend them by using second order information, much like Online Newton Step does. I also did some practical experiments and without much tuning, this algorithm seems to be quite good. I'll leave that for a future post though. First let's see how to construct this algorithm.
 
 Suppose we have two experts. On the first round they suffer losses $$(0,1)$$ and on the second $$(1,0)$$. We started with the uniform distribution. How much weight does regret matching+ give to the first expert on round three?
 
@@ -133,15 +139,6 @@ $$
 
 On the first round we get exactly the same objective as before. On the second, the cumulative regret vector is $$(1/2,1/2)$$. Multiplying by $$A_2^{-1}$$ gives $$(5/11,3/11)$$, so FTRL puts $$5/8$$ on the first expert. That's three different answers to our opening question!
 
-What happens if the losses switch after many rounds? Let's repeat [the one-switch example for ordinary RM](/regret-matching-omd-ftrl/#sec-dynamicregret). Start uniformly with $$A_0=I$$ and give the experts losses $$(0,1)$$ for $$m$$ rounds, followed by $$(1,0)$$ for $$m$$ rounds. After the first round we play the first expert exclusively. As long as we keep doing so, only the second regret coordinate changes. After $$j$$ rounds of the second half the cumulative regret vector is
-
-$$
-(1/2,-m+1/2+j).
-$$
-
-Why do we keep playing the first expert? The first column of the matrix stays $$(5/4,-1/4)^\top$$. At $$(2/5,0)$$ the gradient of the FTRL objective is therefore $$(0,m-j-3/5)$$, which satisfies the optimality conditions for every $$0\le j<m$$. The same check holds throughout the first half by replacing $$m$$ with the number of rounds played and taking $$j=0$$. So we lose all $$m$$ rounds after the switch. The comparator that switches once loses nothing.
-
-We'll come back to this distinction in Section 6. First, what regret bound do we get for Newton OMD?
 
 ## 3. The term that doesn't telescope
 
@@ -287,18 +284,6 @@ $$
 
 In Newton regret matching we chose $$1/\beta$$ only when reading off the bound. Scaling a point on the cone leaves the prediction unchanged. Scaling a step in the original decision set can change the very next prediction. We still have to choose $$A_0$$, and we pay for working on the cone with a different projection.
 
-### Could we use this to train a neural network?
-
-It's tempting. We could use the update on blocks of weights and avoid tuning a global learning rate. But what value of $$\beta$$ would we be adapting to?
-
-Take the square loss from the beginning of this section and predict one target, $$1$$, with a network consisting of two scalar linear layers. As a function of the weights the loss is $$f(a,b)=(ab-1)^2$$. At $$(0,0)$$ the gradient is zero, so the linearized regret to $$(1,1)$$ is zero too. Yet the loss difference is one. Our curvature inequality would say
-
-$$
-1\le 0-\tfrac{\beta}{2}\,0^2.
-$$
-
-So even when we know the curvature of the loss in the prediction, a suitable positive $$\beta$$ in the weights may not exist. Estimating the Hessian at the current iterate wouldn't fix that. For a general nonconvex network, removing the global step size gives us an optimizer to try. Whether it trains well is an empirical question. The logarithmic regret proof doesn't carry over.
-
 ## 5. Beyond the simplex
 
 There's very little of the simplex left in the proof. We used a homogeneous projection, a normalization and the two identities in (2). We already have all three from [conic lifting](/conic-blackwell-omd-ftrl/).
@@ -404,6 +389,13 @@ $$
 
 Since $$\|\boldsymbol{r}_t\|_2^2\le(1+L^2)G^2$$, the determinant argument in Section 3 gives $$S_T\le(d+1)\log(1+T(1+L^2)G^2/((d+1)\lambda))$$. For fixed dimension, domain, gradient bound and ridge, this gives $$O((1+P_T)\sqrt{T\log(1+T)})$$ dynamic regret.
 
-In particular, if the comparator switches $$k$$ times, then $$P_T\le kD$$. Newton OMD therefore has sublinear regret for any fixed number of switches. Remember how Newton FTRL in Section 2 lost every round after just one switch?
+In particular, if the comparator switches $$k$$ times, then $$P_T\le kD$$. Newton OMD therefore has sublinear regret for any fixed number of switches. Does that also hold for the FTRL derived derivation? Based on the original FTRL algo, I would say no. Let's repeat [the one-switch example for ordinary RM](/regret-matching-omd-ftrl/#sec-dynamicregret). Start uniformly with $$A_0=I$$ and give the experts losses $$(0,1)$$ for $$m$$ rounds, followed by $$(1,0)$$ for $$m$$ rounds. After the first round we play the first expert exclusively. As long as we keep doing so, only the second regret coordinate changes. After $$j$$ rounds of the second half the cumulative regret vector is
+
+$$
+(1/2,-m+1/2+j).
+$$
+
+Why do we keep playing the first expert? The first column of the matrix stays $$(5/4,-1/4)^\top$$. At $$(2/5,0)$$ the gradient of the FTRL objective is therefore $$(0,m-j-3/5)$$, which satisfies the optimality conditions for every $$0\le j<m$$. The same check holds throughout the first half by replacing $$m$$ with the number of rounds played and taking $$j=0$$. So we lose all $$m$$ rounds after the switch. The comparator that switches once loses nothing.
+
 
 {% endraw %}
