@@ -55,6 +55,8 @@ $$
 
 Here $$\Pi_C^A$$ returns the closest point in $$C$$ in the norm induced by $$A$$.
 
+A common choice is $$A_0=\lambda I$$ with $$\lambda>0$$. We'll call the term $$\lambda I$$ the **ridge** and $$\lambda$$ the **ridge coefficient**. The sum of outer products can be singular, especially in the first few rounds. Adding the ridge shifts every eigenvalue up by $$\lambda$$, so we can always invert $$A_t$$. In the next section we'll take $$\lambda=1$$.
+
 To see what the matrix does, let's write the mirror descent objective in terms of the step $$\boldsymbol{h}=\boldsymbol{w}-\boldsymbol{w}_t$$. Dropping the term $$-\langle\boldsymbol{r}_t,\boldsymbol{w}_t\rangle$$, which is constant with respect to $$\boldsymbol{h}$$, we minimize
 
 $$
@@ -305,7 +307,7 @@ Then $$\langle\boldsymbol{r}_t,\boldsymbol{w}_t\rangle=0$$ and $$\langle\boldsym
 
 Of course, computing the projection is another story. Even with two experts we had to think twice before clipping a negative weight. The bounds above assume exact projections on a fixed cone and a fixed initial matrix. If we also change the ridge over time, the difference between consecutive matrices picks up an extra term, and the neat little calculation in Section 3 no longer gives just $$z_t^2$$.
 
-## 6. Can we still track a moving comparator?
+## 6. We can still track a moving comparator
 
 In [the post on RM and RM+](/regret-matching-omd-ftrl/#sec-dynamicregret) we measured how far the comparator moved on the simplex. Let's do the same for any fixed compact convex set $$K$$ from Section 5. Take any sequence $$\boldsymbol{u}_1,\ldots,\boldsymbol{u}_T\in K$$ and lift each comparator to $$\boldsymbol{v}_t=(1,\boldsymbol{u}_t)$$. By convexity,
 
@@ -397,5 +399,54 @@ $$
 
 Why do we keep playing the first expert? The first column of the matrix stays $$(5/4,-1/4)^\top$$. At $$(2/5,0)$$ the gradient of the FTRL objective is therefore $$(0,m-j-3/5)$$, which satisfies the optimality conditions for every $$0\le j<m$$. The same check holds throughout the first half by replacing $$m$$ with the number of rounds played and taking $$j=0$$. So we lose all $$m$$ rounds after the switch. The comparator that switches once loses nothing.
 
+
+## 7. Is Newton regret matching scale-free?
+
+Let's go back to our two experts one last time. Suppose I tell you that the losses were actually $$(0,2)$$ and $$(2,0)$$. Would you change your prediction for round three?
+
+Ordinary RM+ wouldn't. Multiplying all losses by the same constant $$c>0$$ multiplies all the weights by $$c$$, which cancels when we normalize. In Section 3 we saw that Newton regret matching ignores a constant learning rate. Isn't doubling the loss the same as doubling the learning rate?
+
+Well, the loss also enters the matrix! As long as the predictions agree, the rescaled regrets are $$\boldsymbol{r}'_t=c\boldsymbol{r}_t$$. Keeping the same initial matrix gives
+
+$$
+A'_t=A_0+c^2\sum_{s=1}^t\boldsymbol{r}_s\boldsymbol{r}_s^\top
+=c^2 A_t+(1-c^2)A_0.
+$$
+
+Let's see what that extra term does. With $$A_0=I$$ and the doubled losses, the first-round objective on the boundary from Section 2 is now $$-a+a^2$$. So Newton OMD gives $$\boldsymbol{w}'_2=(1/2,0)$$. We still follow the first expert exclusively, which gives $$\boldsymbol{r}'_2=(0,2)$$. On the next update we get
+
+$$
+A'_2=\begin{pmatrix}2&-1\\-1&6\end{pmatrix},
+\qquad (A'_2)^{-1}\boldsymbol{r}'_2=(2/11,4/11).
+$$
+
+Adding the step gives $$(15/22,8/22)$$. Just by doubling the losses we've increased the first expert's share from $$27/52$$ to $$15/23$$!
+
+**We want our _freedom_ back!** We need the initial matrix to scale with the outer products. One way is to keep playing the fallback until the first nonzero regret vector arrives, say on round $$\tau$$. Before taking that first step, set
+
+$$
+A_0=\lambda\|\boldsymbol{r}_\tau\|_2^2 I,\qquad \lambda>0,
+$$
+
+and keep this ridge fixed from then on. Now $$A'_0=c^2A_0$$. Assuming the predictions have agreed so far, we have
+
+$$
+A'_t=c^2 A_t,\qquad
+(A'_t)^{-1}\boldsymbol{r}'_t
+=\frac1c A_t^{-1}\boldsymbol{r}_t.
+$$
+
+Multiplying the projection objective by $$c^2$$ leaves its minimizer unchanged. So if $$\boldsymbol{w}'_t=\boldsymbol{w}_t/c$$, homogeneity gives
+
+$$
+\boldsymbol{w}'_{t+1}
+=\Pi_C^{c^2 A_t}\left(
+\frac{\boldsymbol{w}_t+A_t^{-1}\boldsymbol{r}_t}{c}\right)
+=\frac{\boldsymbol{w}_{t+1}}{c}.
+$$
+
+Both runs start at zero, so the predictions agree by induction. Curiously, doubling the losses now **halves** the weights. Ordinary RM+ doubles them. Normalization takes care of both.
+
+The proof in Section 3 still works because the ridge stays fixed and all earlier regret vectors were zero. There's a practical catch though. What if the first nonzero regret vector is tiny compared to the ones that follow? We could end up solving a very ill-conditioned linear system.
 
 {% endraw %}
