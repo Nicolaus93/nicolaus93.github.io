@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="2442" viewBox="0 0 1120 2442">
+  <defs>
+    <linearGradient id="parchmentBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faf8f3"/>
+      <stop offset="100%" stop-color="#f3efe5"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#1e293b" flood-opacity="0.08"/>
+    </filter>
+    <polygon id="star6" points="0,-5.2 1.05,-1.82 4.5,-2.6 2.1,0 4.5,2.6 1.05,1.82 0,5.2 -1.05,1.82 -4.5,2.6 -2.1,0 -4.5,-2.6 -1.05,-1.82"/>
+  </defs>
+
+  <!-- Background & Ornamental Double Border -->
+  <rect x="0" y="0" width="1120" height="2442" fill="url(#parchmentBg)"/>
+  <rect x="14" y="14" width="1092" height="2414" rx="12" fill="none" stroke="#d6ccb8" stroke-width="1.5"/>
+  <rect x="20" y="20" width="1080" height="2402" rx="9" fill="none" stroke="#d6ccb8" stroke-width="0.7" opacity="0.7"/>
+
+  <!-- Header -->
+  <g transform="translate(56, 36)">
+    <!-- Campolongo Coat of Arms -->
+    <g transform="scale(1.18)">
+      <path d="M5,6 L55,6 L55,36 C55,54 30,66 30,66 C30,66 5,54 5,36 Z" fill="#1d4ed8" stroke="#d97706" stroke-width="2.5"/>
+      <g fill="#fbbf24">
+        <use href="#star6" transform="translate(17.5,20)"/>
+        <use href="#star6" transform="translate(30,16)"/>
+        <use href="#star6" transform="translate(42.5,20)"/>
+      </g>
+      <path d="M12,52 C14,42 20,42 22,50 C24,33 36,33 38,50 C40,42 46,42 48,52 C42,58 34,62 30,64 C26,62 18,58 12,52 Z" fill="#15803d" stroke="#fbbf24" stroke-width="1"/>
+    </g>
+
+    <text x="90" y="34" font-family="EB Garamond, Georgia, serif" font-size="34" font-weight="700" fill="#1e293b">House of Campolongo — Family Tree</text>
+    <text x="90" y="56" font-family="Inter, sans-serif" font-size="12.5" font-weight="500" fill="#64748b">21 Consecutive Documented Generations  ·  Altomonte, Acquaformosa &amp; Laino Borgo  ·  c. 1100–2026</text>
+
+    <!-- Legend -->
+    <g transform="translate(90, 74)" font-family="Inter, sans-serif" font-size="10.8" font-weight="500" fill="#1e293b">
+      <rect x="0" y="0" width="14" height="10" rx="2.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="20" y="9">Direct Line</text>
+
+      <rect x="106" y="0" width="14" height="10" rx="2.5" fill="#fffbeb" stroke="#d97706" stroke-width="1.7"/>
+      <text x="126" y="9">Baronial / Key Milestone</text>
+
+      <rect x="284" y="0" width="14" height="10" rx="2.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <text x="304" y="9">Spouse</text>
+
+      <rect x="372" y="0" width="14" height="10" rx="2.5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+      <text x="392" y="9">Collateral Branch</text>
+
+      <line x1="518" y1="5" x2="540" y2="5" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="546" y="9" fill="#64748b">Early Angevin descent</text>
+    </g>
+  </g>
+
+  <line x1="40" y1="148" x2="1080" y2="148" stroke="#d6ccb8" stroke-width="1"/>
+
+  <!-- Group frames -->
+  <rect x="40" y="1142" width="274" height="256" rx="10" fill="#f3f0fa" fill-opacity="0.65" stroke="#c4b5fd" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="177" y="1157" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" letter-spacing="0.06em" fill="#6d28d9">NOTABLE ALTOMONTE &amp; CADET KIN</text>
+
+  <!-- Connectors -->
+  <g>
+    <path d="M 560 258 C 560 273, 155 273, 155 288" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <path d="M 560 258 C 560 273, 392 273, 392 288" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <path d="M 560 258 C 560 273, 640 273, 640 288" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <path d="M 560 258 C 560 273, 915 273, 915 288" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <path d="M 640 352 C 640 381, 640 381, 640 410" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <path d="M 640 474 C 640 489, 250 489, 250 504" fill="none" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.8"/>
+    <path d="M 640 474 C 640 489, 560 489, 560 504" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 640 474 C 640 489, 870 489, 870 504" fill="none" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.8"/>
+    <path d="M 560 568 C 560 580, 560 580, 560 592" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 560 654 C 560 665, 560 665, 560 676" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 560 738 C 560 749, 560 749, 560 760" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="688" y1="792" x2="832" y2="792" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.8"/>
+    <path d="M 560 824 C 560 840, 142 840, 142 856" fill="none" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.8"/>
+    <path d="M 560 824 C 560 840, 368 840, 368 856" fill="none" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.8"/>
+    <path d="M 560 824 C 560 840, 618 840, 618 856" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="730" y1="888" x2="769" y2="888" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="749.5" cy="888" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="749.5" y="891.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 368 920 C 368 933, 274 933, 274 946" fill="none" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.8"/>
+    <path d="M 618 920 C 618 996, 560 996, 560 1072" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="684" y1="1105" x2="718" y2="1105" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="701" cy="1105" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="701" y="1108.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 560 1138 C 560 1151, 560 1151, 560 1164" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="684" y1="1197" x2="712" y2="1197" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="698" cy="1197" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="698" y="1200.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 560 1230 C 560 1243, 560 1243, 560 1256" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="678" y1="1287" x2="716" y2="1287" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="697" cy="1287" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="697" y="1290.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 560 1230 C 560 1243, 1004 1243, 1004 1256" fill="none" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.8"/>
+    <path d="M 560 1318 C 560 1330, 560 1330, 560 1342" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="678" y1="1373" x2="716" y2="1373" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="697" cy="1373" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="697" y="1376.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 560 1404 C 560 1435, 420 1435, 420 1466" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="557" y1="1498" x2="600" y2="1498" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="578.5" cy="1498" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="578.5" y="1501.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 420 1530 C 420 1541, 420 1541, 420 1552" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="557" y1="1579" x2="600" y2="1579" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="578.5" cy="1579" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="578.5" y="1582.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 420 1606 C 420 1617, 420 1617, 420 1628" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="557" y1="1655" x2="600" y2="1655" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="578.5" cy="1655" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="578.5" y="1658.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 420 1682 C 420 1693, 420 1693, 420 1704" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="557" y1="1731" x2="600" y2="1731" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="578.5" cy="1731" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="578.5" y="1734.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 420 1758 C 420 1769, 420 1769, 420 1780" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="557" y1="1812" x2="600" y2="1812" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="578.5" cy="1812" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="578.5" y="1815.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 420 1844 C 420 1855, 420 1855, 420 1866" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="557" y1="1893" x2="600" y2="1893" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="578.5" cy="1893" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="578.5" y="1896.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 420 1920 C 420 1931, 420 1931, 420 1942" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="557" y1="1969" x2="600" y2="1969" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="578.5" cy="1969" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="578.5" y="1972.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 420 1996 C 420 2007, 420 2007, 420 2018" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="557" y1="2050" x2="600" y2="2050" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="578.5" cy="2050" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="578.5" y="2053.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 420 2082 C 420 2093, 420 2093, 420 2104" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="557" y1="2136" x2="600" y2="2136" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="578.5" cy="2136" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="578.5" y="2139.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 420 2168 C 420 2183, 194 2183, 194 2198" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 420 2168 C 420 2183, 514 2183, 514 2198" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+    <line x1="647" y1="2230" x2="714" y2="2230" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="680.5" cy="2230" r="7" fill="#faf8f3" stroke="#d97706" stroke-width="1.2"/><text x="680.5" y="2233.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#b45309">×</text>
+    <path d="M 514 2262 C 514 2276, 514 2276, 514 2290" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Era dividers (sit cleanly above inter-era connector lines) -->
+  <line x1="40" y1="172" x2="1080" y2="172" stroke="#d6ccb8" stroke-width="1"/>
+<rect x="380.20000000000005" y="162" width="359.59999999999997" height="20" rx="10" fill="#ede8dc" stroke="#cbbfaa" stroke-width="1"/>
+<text x="560" y="175.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.07em" fill="#475569">ERA I  ·  NORMAN &amp; ANGEVIN ROOTS (c. 1100–1290)</text>
+  <line x1="40" y1="388" x2="1080" y2="388" stroke="#d6ccb8" stroke-width="1"/>
+<rect x="342.8" y="378" width="434.4" height="20" rx="10" fill="#ede8dc" stroke="#cbbfaa" stroke-width="1"/>
+<text x="560" y="391.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.07em" fill="#475569">ERA II  ·  BISIGNANO COURT &amp; MAJOR BRANCHES (1417–c. 1550)</text>
+  <line x1="40" y1="1048" x2="1080" y2="1048" stroke="#e5be70" stroke-width="1"/>
+<rect x="281.6" y="1038" width="556.8" height="20" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+<text x="560" y="1051.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.07em" fill="#92400e">ERA III  ·  BARONS OF ACQUAFORMOSA &amp; SERRAGIUMENTA (ALTOMONTE, c. 1550–1717)</text>
+  <line x1="40" y1="1442" x2="1080" y2="1442" stroke="#d6ccb8" stroke-width="1"/>
+<rect x="393.8" y="1432" width="332.4" height="20" rx="10" fill="#ede8dc" stroke="#cbbfaa" stroke-width="1"/>
+<text x="560" y="1445.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.07em" fill="#475569">ERA IV  ·  THE LAINO BORGO LINE (1717–2026)</text>
+
+  <!-- Person Cards -->
+  <g>
+    <g filter="url(#cardShadow)">
+<rect x="425" y="194" width="270" height="64" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="426" y="200" width="3.5" height="52" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="560" y="211" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">Capostipite  ·  fl. c. 1100</text>
+<text x="560" y="231" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Giacomo &quot;il Normanno&quot;</text>
+<text x="560" y="247" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Norman Feudal Knight</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="46" y="288" width="218" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="47" y="294" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="155" y="305" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Angevin  ·  fl. 1277–1287</text>
+<text x="155" y="325" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Gottofredo</text>
+<text x="155" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Castellan of Sant’Elmo (Naples)</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="286" y="288" width="212" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="287" y="294" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="392" y="305" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Angevin  ·  fl. 1280</text>
+<text x="392" y="325" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Roberto</text>
+<text x="392" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Castellan of Lagopesole</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="522" y="288" width="236" height="64" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="523" y="294" width="3.5" height="52" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="640" y="305" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">Angevin  ·  fl. 1284</text>
+<text x="640" y="325" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Dominus Jacobus</text>
+<text x="640" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Maestro di Campo (Charles II)</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="791" y="288" width="248" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="792" y="294" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="915" y="305" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Angevin  ·  fl. 1284–1290</text>
+<text x="915" y="325" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Resorius &amp; Rugerius</text>
+<text x="915" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Knight &amp; Maestro di Campo</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="520" y="410" width="240" height="64" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="521" y="416" width="3.5" height="52" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="640" y="427" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">G1  ·  viv. 1417</text>
+<text x="640" y="447" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Pietro Campolongo</text>
+<text x="640" y="463" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Continuous Documented Line</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="138" y="504" width="224" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="139" y="510" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="250" y="521" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Collateral  ·  14th–15th c.</text>
+<text x="250" y="541" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Franco Maria</text>
+<text x="250" y="557" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Cavalry Capt., Q. Giovanna I</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="438" y="504" width="244" height="64" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="439" y="510" width="3.5" height="52" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="560" y="521" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G2  ·  15th c.</text>
+<text x="560" y="541" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Ruggiero Campolongo</text>
+<text x="560" y="557" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Cavallerizzo Maggiore</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="758" y="504" width="224" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="759" y="510" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="870" y="521" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Collateral  ·  15th c.</text>
+<text x="870" y="541" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Giacomo</text>
+<text x="870" y="557" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Cameriere Maggiore</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="436" y="592" width="248" height="62" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="437" y="598" width="3.5" height="50" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="560" y="609" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G3  ·  fl. late 15th c.</text>
+<text x="560" y="629" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Giacomo Campolongo</text>
+<text x="560" y="645" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Lt. to Geronimo Sanseverino</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="442" y="676" width="236" height="62" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="443" y="682" width="3.5" height="50" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="560" y="693" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G4  ·  late 15th–early 16th c.</text>
+<text x="560" y="713" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Carlo Campolongo</text>
+<text x="560" y="729" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Bisignano State · Bagliva</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="432" y="760" width="256" height="64" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="433" y="766" width="3.5" height="52" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="560" y="777" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">G5  ·  early 16th c.</text>
+<text x="560" y="797" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Giacomo Campolongo</text>
+<text x="560" y="813" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Progenitor of Four Branches</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="832" y="760" width="232" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="833" y="766" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="948" y="777" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Branch  ·  † 1540</text>
+<text x="948" y="797" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Ardizzone (Tricarico)</text>
+<text x="948" y="813" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Baron of Campomaggiore</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="43" y="856" width="198" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="44" y="862" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="142" y="873" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Branch  ·  16th c.</text>
+<text x="142" y="893" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Domenico</text>
+<text x="142" y="909" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Line Extinct 1682</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="260" y="856" width="216" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="261" y="862" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="368" y="873" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Branch  ·  16th c.</text>
+<text x="368" y="893" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Carlo (San Marco)</text>
+<text x="368" y="909" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">San Marco Argentano Line</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="506" y="856" width="224" height="64" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="507" y="862" width="3.5" height="52" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="618" y="873" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">G6  ·  16th c.</text>
+<text x="618" y="893" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Pietro Campolongo</text>
+<text x="618" y="909" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Altomonte Baronial Line</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="769" y="856" width="186" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="862" y="876" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G6)  ·  16th c.</text>
+<text x="862" y="897" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">… Parisano</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="151" y="946" width="246" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="152" y="952" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="274" y="963" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">San Donato  ·  b. 1728 – 1865</text>
+<text x="274" y="983" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Michele &amp; Descendants</text>
+<text x="274" y="999" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Barons of San Donato (1780)</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="436" y="1072" width="248" height="66" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="437" y="1078" width="3.5" height="54" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="560" y="1089" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">G7  ·  fl. 1570–1599</text>
+<text x="560" y="1109" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Silvio Campolongo</text>
+<text x="560" y="1125" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">1st Baron of Acquaformosa</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="718" y="1072" width="188" height="66" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="812" y="1092" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G7)  ·  16th c.</text>
+<text x="812" y="1113" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">… Federico</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="436" y="1164" width="248" height="66" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="437" y="1170" width="3.5" height="54" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="560" y="1181" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">G8  ·  inv. 14 Oct 1599</text>
+<text x="560" y="1201" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Muzio Campolongo</text>
+<text x="560" y="1217" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Baron · Protector of Campanella</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="712" y="1164" width="200" height="66" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="812" y="1184" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G8)  ·  late 16th–17th c.</text>
+<text x="812" y="1205" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Vittoria della Cava</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="54" y="1166" width="246" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="55" y="1172" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="177" y="1183" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Altomonte Kin  ·  1504–1630</text>
+<text x="177" y="1203" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Barons of Firmo &amp; Lungro</text>
+<text x="177" y="1219" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Capt. under Charles V · Barons</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="54" y="1244" width="246" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="55" y="1250" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="177" y="1261" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Order of Malta  ·  1597–1610</text>
+<text x="177" y="1281" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Knights of Malta</text>
+<text x="177" y="1297" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Order of Malta (1597–1610)</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="54" y="1322" width="246" height="64" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="55" y="1328" width="3.5" height="52" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="177" y="1339" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Cadet Lines  ·  1580–1942</text>
+<text x="177" y="1359" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Canna &amp; Morano Lines</text>
+<text x="177" y="1375" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Prof. Emanuele · Sen. Francescantonio</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="442" y="1256" width="236" height="62" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="443" y="1262" width="3.5" height="50" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="560" y="1273" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G9  ·  17th c.</text>
+<text x="560" y="1293" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Silvio Campolongo</text>
+<text x="560" y="1309" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Altomonte / Acquaformosa</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="716" y="1256" width="192" height="62" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="812" y="1276" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G9)  ·  17th c.</text>
+<text x="812" y="1297" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Fulvia Siciliano</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="916" y="1256" width="176" height="62" rx="8" ry="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+<rect x="917" y="1262" width="3.5" height="50" rx="1.75" fill="#7c3aed" opacity="0.9"/>
+<text x="1004" y="1273" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#6d28d9">Collateral  ·  inv. 1618</text>
+<text x="1004" y="1293" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Orazio Campolongo</text>
+<text x="1004" y="1309" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Lord of Serragiumenta (1618)</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="442" y="1342" width="236" height="62" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="443" y="1348" width="3.5" height="50" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="560" y="1359" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G10  ·  17th–early 18th c.</text>
+<text x="560" y="1379" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Antonio Campolongo</text>
+<text x="560" y="1395" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Bridge to Pollino Border</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="716" y="1342" width="192" height="62" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="812" y="1362" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G10)  ·  17th–early 18th c.</text>
+<text x="812" y="1383" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Laura Vergallito</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="283" y="1466" width="274" height="64" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="284" y="1472" width="3.5" height="52" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="420" y="1483" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">G11  ·  m. 1717 · † 1761</text>
+<text x="420" y="1503" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Nicolò Campolongo</text>
+<text x="420" y="1519" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Founder of the Laino Line</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="600" y="1466" width="240" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="720" y="1486" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G11)  ·  m. 1717 (da Laino)</text>
+<text x="720" y="1507" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Agnese Rindello*</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="283" y="1552" width="274" height="54" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="284" y="1558" width="3.5" height="42" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="420" y="1572" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G12  ·  m. 1753 · † 1776</text>
+<text x="420" y="1593" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Francescantonio</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="600" y="1552" width="240" height="54" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="720" y="1572" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G12)  ·  m. 1753 (da Mormanno)</text>
+<text x="720" y="1593" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Antonia Capalbo</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="283" y="1628" width="274" height="54" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="284" y="1634" width="3.5" height="42" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="420" y="1648" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G13  ·  † 1789</text>
+<text x="420" y="1669" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Vincenzo Campolongo</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="600" y="1628" width="240" height="54" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="720" y="1648" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G13)  ·  18th c.</text>
+<text x="720" y="1669" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Mariantonia Jorio</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="283" y="1704" width="274" height="54" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="284" y="1710" width="3.5" height="42" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="420" y="1724" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G14  ·  late 18th–early 19th c.</text>
+<text x="420" y="1745" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Amato Campolongo</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="600" y="1704" width="240" height="54" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="720" y="1724" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G14)  ·  early 19th c.</text>
+<text x="720" y="1745" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Gaetana Greco</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="283" y="1780" width="274" height="64" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="284" y="1786" width="3.5" height="52" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="420" y="1797" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">G15  ·  † 5 Sept 1848?</text>
+<text x="420" y="1817" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Vincenzo II</text>
+<text x="420" y="1833" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Notable (“Don”) of Laino Borgo</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="600" y="1780" width="240" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="720" y="1800" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G15)  ·  19th c.</text>
+<text x="720" y="1821" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Elisabetta Carlomagno</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="283" y="1866" width="274" height="54" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="284" y="1872" width="3.5" height="42" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="420" y="1886" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G16  ·  19th c.</text>
+<text x="420" y="1907" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Raffaele Campolongo</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="600" y="1866" width="240" height="54" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="720" y="1886" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G16)  ·  19th c.</text>
+<text x="720" y="1907" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Maria Sala</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="283" y="1942" width="274" height="54" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="284" y="1948" width="3.5" height="42" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="420" y="1962" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G17  ·  late 19th–20th c.</text>
+<text x="420" y="1983" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Camillo Campolongo</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="600" y="1942" width="240" height="54" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="720" y="1962" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G17)  ·  late 19th–20th c.</text>
+<text x="720" y="1983" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Maria Blumetti</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="283" y="2018" width="274" height="64" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="284" y="2024" width="3.5" height="52" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="420" y="2035" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">G18  ·  12 Feb 1926 – May 2008</text>
+<text x="420" y="2055" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Amato II Campolongo</text>
+<text x="420" y="2071" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Barone di Acquaformosa · Historian</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="600" y="2018" width="240" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="720" y="2038" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G18)  ·  20th c.</text>
+<text x="720" y="2059" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Anna Verdino</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="283" y="2104" width="274" height="64" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="284" y="2110" width="3.5" height="52" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="420" y="2121" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G19  ·  b. 20 Aug 1962</text>
+<text x="420" y="2141" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Camillo II Campolongo</text>
+<text x="420" y="2157" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Physics Teacher</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="600" y="2104" width="240" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="720" y="2124" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G19)  ·  Modern</text>
+<text x="720" y="2145" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Luigia Spagnoletti</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="71" y="2198" width="246" height="64" rx="8" ry="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="72" y="2204" width="3.5" height="52" rx="1.75" fill="#2563eb" opacity="0.9"/>
+<text x="194" y="2218" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#1d4ed8">G20  ·  b. 30 Jan 1995</text>
+<text x="194" y="2239" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Antonio II Campolongo</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="381" y="2198" width="266" height="64" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="382" y="2204" width="3.5" height="52" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="514" y="2215" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">G20  ·  b. 12 Feb 1993</text>
+<text x="514" y="2235" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Nicolò II Campolongo</text>
+<text x="514" y="2251" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">Software Developer</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="714" y="2198" width="240" height="64" rx="8" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+<text x="834" y="2218" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.02em" fill="#64748b">Spouse (G20)  ·  Present</text>
+<text x="834" y="2239" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Anisa Llaveshi</text>
+</g>
+    <g filter="url(#cardShadow)">
+<rect x="377" y="2290" width="274" height="64" rx="8" ry="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="378" y="2296" width="3.5" height="52" rx="1.75" fill="#d97706" opacity="0.9"/>
+<text x="514" y="2307" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.02em" fill="#b45309">G21  ·  b. 26 Nov 2026</text>
+<text x="514" y="2327" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="16" font-weight="700" fill="#1e293b">Theo Campolongo</text>
+<text x="514" y="2343" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="500" fill="#64748b">21st Documented Generation</text>
+</g>
+  </g>
+
+  <!-- Footer -->
+  <line x1="40" y1="2386" x2="1080" y2="2386" stroke="#d6ccb8" stroke-width="1"/>
+  <text x="560" y="2408" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.2" fill="#64748b">Sources: Archivio N.H. Amato Campolongo (Barone di Acquaformosa) · Franz von Lobstein (Settecento Calabrese) · Mario Pellicano Castagna · Gustavo Valente · nobili-napoletani.it</text>
+  <text x="560" y="2424" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="11.5" fill="#64748b">Arma: Azure, a mount of three peaks proper issuing from the base, accompanied in chief by three six-pointed stars Or.</text>
+</svg>

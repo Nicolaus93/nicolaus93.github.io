@@ -1,4 +1,7 @@
-# La famiglia
+---
+layout: post
+title: La famiglia
+---
 
 I think it's an American obsession to track down one’s own ancestors. I've indeed read many wiki pages where the person reportedly was 1/27 Italian, 1/39 Greek, 1/10 Chilean, 1/2 Chinese, 3/2 Japanese, etc. I believe there are also many services offering DNA tests. I actually got a DNA test as a gift for my dog from my sister-in-law, but that's another story (my dog turned out to be 1/2 beagle, 1/4 German shepherd, 1/4 segugio Italiano).
 
