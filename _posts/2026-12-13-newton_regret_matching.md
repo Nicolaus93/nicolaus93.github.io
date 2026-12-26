@@ -179,16 +179,21 @@ $$
 \end{aligned}
 $$
 
-If we sum over $$t$$, the distance to $$\boldsymbol{w}_t$$ appears twice, once with $$A_t$$ and once with $$A_{t-1}$$. This is my favorite part of the proof. What's left over is exactly
+If we sum over $$t$$, the distance to $$\boldsymbol{w}_t$$ appears twice, once with $$A_t$$ and once with $$A_{t-1}$$. This is my favorite part of the proof. Write $$\boldsymbol{d}_t=\boldsymbol{u}-\boldsymbol{w}_t$$. By the definition of the weighted norm and the update $$A_t=A_{t-1}+\boldsymbol{r}_t\boldsymbol{r}_t^\top$$, we get
 
 $$
 \begin{aligned}
-\|\boldsymbol{u}-\boldsymbol{w}_t\|_{A_t}^2
--\|\boldsymbol{u}-\boldsymbol{w}_t\|_{A_{t-1}}^2
-&=\langle\boldsymbol{r}_t,\boldsymbol{u}-\boldsymbol{w}_t\rangle^2\\
-&=z_t^2.
+\|\boldsymbol{d}_t\|_{A_t}^2-\|\boldsymbol{d}_t\|_{A_{t-1}}^2
+&=\boldsymbol{d}_t^\top(A_t-A_{t-1})\boldsymbol{d}_t\\
+&=\boldsymbol{d}_t^\top\boldsymbol{r}_t\boldsymbol{r}_t^\top\boldsymbol{d}_t\\
+&=\langle\boldsymbol{r}_t,\boldsymbol{d}_t\rangle^2\\
+&=\bigl(\langle\boldsymbol{r}_t,\boldsymbol{u}\rangle
+-\langle\boldsymbol{r}_t,\boldsymbol{w}_t\rangle\bigr)^2\\
+&=(z_t-0)^2=z_t^2.
 \end{aligned}
 $$
+
+The last step uses both identities in (2). The change in the metric contributes exactly the squared regret on round $$t$$.
 
 We can now telescope, discard the final squared distance and use $$\boldsymbol{w}_1=\boldsymbol{0}$$. Writing $$V_T(\boldsymbol{u})=\sum_{t=1}^T z_t^2$$ and $$S_T=\sum_{t=1}^T\boldsymbol{r}_t^\top A_t^{-1}\boldsymbol{r}_t$$, we get
 
