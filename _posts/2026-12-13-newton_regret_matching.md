@@ -179,7 +179,7 @@ $$
 \end{aligned}
 $$
 
-If we sum over $$t$$, the distance to $$\boldsymbol{w}_t$$ appears twice, once with $$A_t$$ and once with $$A_{t-1}$$. This is my favorite part of the proof. Write $$\boldsymbol{d}_t=\boldsymbol{u}-\boldsymbol{w}_t$$. By the definition of the weighted norm and the update $$A_t=A_{t-1}+\boldsymbol{r}_t\boldsymbol{r}_t^\top$$, we get
+If we sum over $$t$$, the distance to $$\boldsymbol{w}_t$$ appears twice, once with $$A_t$$ and once with $$A_{t-1}$$. Write $$\boldsymbol{d}_t=\boldsymbol{u}-\boldsymbol{w}_t$$. By the definition of the weighted norm and the update $$A_t=A_{t-1}+\boldsymbol{r}_t\boldsymbol{r}_t^\top$$, we get
 
 $$
 \begin{aligned}
@@ -211,13 +211,38 @@ $$
 \le\sqrt{\left(\|\boldsymbol{u}\|_{A_0}^2+V_T(\boldsymbol{u})\right)S_T}.}
 $$
 
-How big is $$S_T$$? Put $$q_t=\boldsymbol{r}_t^\top A_{t-1}^{-1}\boldsymbol{r}_t$$. By Sherman-Morrison and the matrix determinant lemma,
+How big is $$S_T$$? Put $$q_t=\boldsymbol{r}_t^\top A_{t-1}^{-1}\boldsymbol{r}_t$$. This uses the inverse *before* the update, while the summand in $$S_T$$ uses the inverse *after* it. Applying Sherman-Morrison to $$A_t=A_{t-1}+\boldsymbol{r}_t\boldsymbol{r}_t^\top$$ gives
+
+$$
+A_t^{-1}
+=A_{t-1}^{-1}
+-\frac{A_{t-1}^{-1}\boldsymbol{r}_t\boldsymbol{r}_t^\top A_{t-1}^{-1}}
+{1+q_t}.
+$$
+
+Multiply on the left by $$\boldsymbol{r}_t^\top$$ and on the right by $$\boldsymbol{r}_t$$. The numerator of the fraction becomes the product of two copies of $$q_t$$, so
 
 $$
 \boldsymbol{r}_t^\top A_t^{-1}\boldsymbol{r}_t
-=\frac{q_t}{1+q_t}
-\le\log(1+q_t)
-=\log\frac{\det A_t}{\det A_{t-1}}.
+=q_t-\frac{q_t^2}{1+q_t}
+=\frac{q_t}{1+q_t}.
+$$
+
+Now apply the [matrix determinant lemma](https://en.wikipedia.org/wiki/Matrix_determinant_lemma) to the same update. The denominator tells us exactly how much the determinant grows,
+
+$$
+\det A_t
+=\det A_{t-1}\bigl(1+\boldsymbol{r}_t^\top A_{t-1}^{-1}\boldsymbol{r}_t\bigr)
+=\det A_{t-1}(1+q_t).
+$$
+
+Since $$q_t\ge 0$$, we can bound the summand by the increase in the log determinant,
+
+$$
+\frac{q_t}{1+q_t}
+\le \int_0^{q_t}\frac{ds}{1+s}
+=\log(1+q_t)
+=\log\det A_t-\log\det A_{t-1}.
 $$
 
 These terms telescope too. For $$A_0=\lambda I$$ with $$\lambda>0$$ and losses in $$[0,1]^d$$, each regret coordinate lies in $$[-1,1]$$. Applying the arithmetic-geometric mean inequality to the eigenvalues gives
